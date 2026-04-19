@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maciel - Portifolio</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══ BOOT SCREEN ══ -->
+  <div id="boot">
+    <div id="bios">
+      <pre id="bios-text"></pre>
+    </div>
+    <div id="win-boot" class="hidden">
+      <div class="win-logo">
+        <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 12.402l35.687-4.86.016 34.423-35.67.203zm35.67 33.529l.028 34.453L.028 75.48.026 45.7zm4.326-38.931L87.314 0v41.527l-47.318.376zm47.329 39.384l-.011 41.405-47.318-6.684-.066-34.96z" fill="white"/>
+        </svg>
+      </div>
+      <div class="win-spinner">
+        <div class="spinner-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DESKTOP ══ -->
+  <div id="desktop" class="hidden">
+    <div class="desktop-icons">
+      <div class="icon" onclick="focusTerminal()">
+        <div class="icon-img">⬛</div>
+        <span>Terminal</span>
+      </div>
+      <div class="icon" onclick="runCmd('projects')">
+        <div class="icon-img">📁</div>
+        <span>Projects</span>
+      </div>
+      <div class="icon" onclick="runCmd('about')">
+        <div class="icon-img">👤</div>
+        <span>About Me</span>
+      </div>
+      <div class="icon" onclick="runCmd('contact')">
+        <div class="icon-img">📧</div>
+        <span>Contact</span>
+      </div>
+    </div>
+
+    <!-- Terminal Window -->
+    <div id="terminal-win" class="win-window">
+      <div class="win-titlebar" id="titlebar">
+        <div class="win-title">
+          <span class="win-icon-small">⬛</span>
+          <span>Windows Terminal — portfolio@dev</span>
+        </div>
+        <div class="win-controls">
+          <button class="wc-btn wc-min" onclick="minimizeTerminal()">─</button>
+          <button class="wc-btn wc-max" onclick="maximizeTerminal()">□</button>
+          <button class="wc-btn wc-close" onclick="closeTerminal()">✕</button>
+        </div>
+      </div>
+      <div class="win-tabs">
+        <div class="win-tab active">
+          <span>⬛ portfolio@dev</span>
+          <span class="tab-close">×</span>
+        </div>
+        <button class="tab-new">+</button>
+      </div>
+      <div id="terminal" onclick="focusInput()">
+        <div id="output"></div>
+        <div class="input-row" id="input-row">
+          <span class="prompt" id="prompt-label">dev@portfolio:~$</span>
+          <div class="input-wrapper">
+            <input type="text" id="cmd-input" autocomplete="off" spellcheck="false"/>
+            <span class="cursor-block" id="fake-cursor"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+      <div class="taskbar-left">
+        <button class="start-btn" onclick="toggleStart()">⊞</button>
+      </div>
+      <div class="taskbar-center">
+        <div class="taskbar-app active" onclick="focusTerminal()">⬛</div>
+      </div>
+      <div class="taskbar-right">
+        <span id="taskbar-time"></span>
+        <span id="taskbar-date"></span>
+      </div>
+    </div>
+
+    <!-- Start menu -->
+    <div id="start-menu" class="hidden">
+      <div class="start-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Pesquisar..."/>
+      </div>
+      <div class="start-items">
+        <div class="start-item" onclick="runCmd('about');toggleStart()">👤 About</div>
+        <div class="start-item" onclick="runCmd('projects');toggleStart()">📁 Projects</div>
+        <div class="start-item" onclick="runCmd('skills');toggleStart()">⚡ Skills</div>
+        <div class="start-item" onclick="runCmd('contact');toggleStart()">📧 Contact</div>
+        <div class="start-item" onclick="runCmd('neofetch');toggleStart()">🖥️ Neofetch</div>
+        <div class="start-item" onclick="runCmd('matrix');toggleStart()">🟢 Matrix Mode</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matrix overlay -->
+  <canvas id="matrix-canvas" class="hidden"></canvas>
+  <div id="matrix-exit" class="hidden" onclick="exitMatrix()">[ Press any key or click to exit ]</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
